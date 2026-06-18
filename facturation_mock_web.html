@@ -1,0 +1,52 @@
+<!DocType html>
+<html>
+    <head>
+        <meta charset="UTF-8"> 
+        <title>Mocked Facturation Web</title>
+    </head>
+   
+    <body>
+        <h1> Facturation Web </h1>
+        <div>
+            
+            <form id="ticket_data">
+                <h3>Datos del Ticket</h3>
+                <p>#Comprobante</p>
+                <input type="text" id="voucher" required>
+                <p>#TR</p>
+                <input type="text" id="tr" required>
+                <p>Importe</p>
+                <input type="number" id="total_amount" required>
+                <br><br>
+                <button type="submit">Continuar</button>
+            </form>
+            <form id="fiscal_data">
+                <h3>Datos Fiscales</h3>
+                <p>RFC</p>
+                <input type="text" id="rfc" required>
+                <p>Codigo Postal</p>
+                <input type="number" id="cp" required>
+                <p>CURP</p>
+                <input type="text" id="curp" required>
+
+                <p>Regimen Fiscal</p>
+                <select>
+                    <option value="01">01 - General de Ley Personas Morales</option>
+                    <option value="02">02 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
+                    <option value="03">03 - Personas Morales con Fines no Lucrativos</option>
+                </select>
+
+                <p>Razon Social</p>
+                <select>
+                    <option value="01">01 - Honorarios médicos, dentales y gastos hospitalarios.</option>
+                    <option value="02">02 - Gastos médicos por incapacidad o discapacidad</option>
+                    <option value="03">03 - Gastos funerales.</option>
+                </select>
+                <br><br>
+                <button type="submit">Continuar</button>
+            </form>
+
+        </div>
+
+    </body>
+</html>
