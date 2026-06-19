@@ -1,0 +1,47 @@
+# ==========================================
+# Editores de Código
+# ==========================================
+.vscode/
+.history/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==========================================
+# Variables de Entorno y Secretos
+# ==========================================
+.venv
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.secret
+*.pem
+*.key
+
+# ==========================================
+# Archivos del Sistema Operativo
+# ==========================================
+# Linux / Ubuntu
+~*
+.fuse_hidden*
+.directory
+.trash/
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Dependencias
+# ==========================================
+node_modules/
+.npm/
+package-lock.json
