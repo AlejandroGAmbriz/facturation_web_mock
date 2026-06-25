@@ -50,21 +50,71 @@
         <button id="download_button" type="button" onclick="nextScreen()" hidden>Descargar</button>
 
     </div>
+    <script>
+        function is_alpha_numeric(text){
+            const rule = /^[0-9a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/
+
+            return rule.test(text)
+        }
+    </script>
+    <script>
+        function ticket_form_validation(){
+            const voucher = document.getElementById("voucher").value.trim()
+            const tr = document.getElementById("tr").value.trim()
+            const total_amount = document.getElementById("total_amount").value.trim()
+
+            if (!is_alpha_numeric(voucher) || (voucher.length !== 4 && voucher.length !== 30)){
+                alert("Comprobante invalido")
+                return false
+            }
+            if (tr.length !== 5){
+                alert("TR invalido")
+                return false
+            }
+            if (isNaN(total_amount) || total_amount < 0){
+                alert ("Total invalido")
+                return false
+            }
+            return true
+        }
+    </script>
 
     <script>
-        function nextScreen(){
-            const ticket_form = document.getElementById("ticket_data_form")
-            const fiscal_form = document.getElementById("fiscal_data_form")
-            const download_button = document.getElementById("download_button")
+        function fiscal_form_validation(){
+            const rfc = document.getElementById("rfc").value.trim()
+            const cp = document.getElementById("cp").value.trim()
+            const curp = document.getElementById("curp").value.trim()
 
-            if (ticket_form.hidden == false && fiscal_form.hidden == true){
-                fiscal_form.hidden = false
-                ticket_form.hidden = true
+            if((rfc !== 13 || rfc !== 12) && !is_alpha_numeric(rfc)){
+                alert("RFC invalido")
+                return false
             }
-            else if(ticket_form.hidden == true && fiscal_form.hidden == false){
-                fiscal_form.hidden = true
-                download_button.hidden = false
+            if((curp !== 18 && !is_alpha_numeric(curp))){
+                alert("CURP invalido")
+                return false
             }
+            if(isNaN(cp) && cp !== 5){
+                alert("Codigo Postal invalido")
+                return false
+            }
+            return true
+        }
+    </script>
+
+    <script>
+        function nextScreen(){    
+                const ticket_form = document.getElementById("ticket_data_form")
+                const fiscal_form = document.getElementById("fiscal_data_form")
+                const download_button = document.getElementById("download_button")
+
+                if (ticket_form.hidden == false && fiscal_form.hidden == true && ticket_form_validation()){
+                    fiscal_form.hidden = false
+                    ticket_form.hidden = true
+                }
+                else if(ticket_form.hidden == true && fiscal_form.hidden == false && fiscal_form_validation()){
+                    fiscal_form.hidden = true
+                    download_button.hidden = false
+                }
         }
     </script>
 
